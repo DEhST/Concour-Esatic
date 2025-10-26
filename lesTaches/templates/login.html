@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription — ESATIC</title>
+    <style>
+        :root {
+            --esatic-blue: #0b3d91;
+            --esatic-gold: #ffb400;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --muted: #6b7280;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        /* ====== RESET ====== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg), #dce7ff 60%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* ====== NAVBAR ====== */
+        .navbar {
+            width: 100%;
+            background-color: var(--esatic-blue);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar .logo {
+            color: var(--esatic-gold);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+            padding: 6px 14px;
+            border: 1px solid white;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            background-color: white;
+            color: var(--esatic-blue);
+        }
+
+        /* ====== TITRE ====== */
+        h1 {
+            color: var(--esatic-gold);
+            margin-top: 40px;
+            text-align: center;
+            font-size: 1.8rem;
+            padding: 0 16px;
+        }
+
+        /* ====== FORMULAIRE ====== */
+        .card {
+            background: var(--card);
+            padding: 36px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 450px;
+            margin: 30px auto 50px auto;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            outline: none;
+            background: #f9fafb;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            border-color: var(--esatic-blue);
+            box-shadow: 0 0 0 2px rgba(11, 61, 145, 0.2);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--esatic-blue);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #0f4db0;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .login-link a {
+            color: var(--esatic-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* ====== ALERTES ====== */
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .success {
+            background-color: #e6ffe6;
+            color: #007f00;
+        }
+
+        .error {
+            background-color: #ffe5e5;
+            color: #b00000;
+        }
+
+        /* ====== RESPONSIVE DESIGN ====== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .navbar .logo {
+                margin-bottom: 10px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar a {
+                display: block;
+                margin: 5px 0;
+            }
+
+            .btn-submit {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .form-group input {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Inscription au Concours ESATIC</h1>
+
+    <div class="card">
+        <!-- Gestion des messages Django -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'success' %}success{% endif %} {% if message.tags == 'error' %}error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Formulaire -->
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required autocomplete="current-password" minlength="6">
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirmer le mot de passe</label>
+                <input type="password" id="confirm_password" name="confirm_password" required autocomplete="current-password" minlength="6">
+            </div>
+            <button type="submit" class="btn-submit">S'inscrire</button>
+        </form>
+
+        <div class="login-link">
+            Déjà un compte ? <a href="{% url 'connexion' %}">Connectez-vous</a>
+        </div>
+    </div>
+</body>
+</html>

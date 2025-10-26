@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connexion — ESATIC</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --esatic-blue: #0b3d91;
+      --esatic-gold: #ffb400;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --success: #16a34a;
+      --danger: #dc2626;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#e9f0ff 60%);}
+
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:48px 20px;}
+
+    .card{
+      width:100%;max-width:960px;background:transparent;
+      display:grid;grid-template-columns:1fr 1fr;gap:32px;
+      border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 30px rgba(11,61,145,0.12);
+    }
+
+    .brand{
+      background:linear-gradient(180deg,var(--esatic-blue), #0f4db0);
+      color: white;padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:18px;
+    }
+
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;}
+    .logo .mark{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--esatic-gold), #ffd56b);display:flex;align-items:center;justify-content:center;color:var(--esatic-blue);font-weight:800}
+    .brand h1{margin:0;font-size:22px}
+    .brand p{margin:0;opacity:0.95;line-height:1.45}
+
+    .form-panel{background:var(--card);padding:36px;border-radius:16px;display:flex;flex-direction:column;justify-content:center}
+    .form-panel h2{margin:0 0 6px 0}
+    .form-panel p.lead{margin:0 0 20px 0;color:var(--muted)}
+
+    .field{display:flex;flex-direction:column;margin-bottom:14px}
+    label{font-size:13px;color:#111827;margin-bottom:6px}
+    input[type="email"],input[type="password"]{
+      padding:12px 14px;border:1px solid #e6e9ef;border-radius:10px;
+      font-size:14px;outline:none;transition:box-shadow .15s,border-color .15s
+    }
+    input[type="email"]:focus,input[type="password"]:focus{
+      box-shadow:0 4px 20px rgba(11,61,145,0.08);border-color:var(--esatic-blue)
+    }
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      gap:10px;padding:12px 16px;border-radius:12px;border:0;
+      font-weight:600;cursor:pointer;font-size:15px;width:100%
+    }
+
+    .btn-primary{background:var(--esatic-blue);color:white;box-shadow:0 8px 20px rgba(11,61,145,0.12)}
+    .btn-ghost{background:transparent;border:1px solid #e6e9ef;color:var(--esatic-blue)}
+
+    .small{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+    .message{margin-top:12px;font-size:14px;padding:10px;border-radius:8px;text-align:center;}
+    .message.error{background:#fee2e2;color:var(--danger);}
+    .message.success{background:#dcfce7;color:var(--success);}
+
+    @media (max-width:820px){
+      .card{grid-template-columns:1fr;max-width:420px}
+      .brand{border-radius:12px 12px 0 0}
+      .form-panel{border-radius:0 0 12px 12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main">
+      <div class="brand" aria-hidden="false">
+        <div class="logo">
+          <div class="mark">E</div>
+          <div>
+            <div style="font-size:14px;opacity:0.95">ESATIC</div>
+            <div style="font-size:11px;opacity:0.85">École Supérieure Africaine des TIC</div>
+          </div>
+        </div>
+        <h1>Bienvenue</h1>
+        <p>Connectez-vous pour accéder à votre espace étudiant, suivi pédagogique et ressources.</p>
+      </div>
+
+      <div class="form-panel" aria-labelledby="login-title">
+        <h2 id="login-title">Se connecter</h2>
+        <p class="lead">Entrez vos identifiants pour continuer.</p>
+
+        <!-- ✅ Formulaire Django -->
+        <form method="post" action="{% url 'connexion' %}">
+          {% csrf_token %}
+          <div class="field">
+  <label for="id_username">Nom d’utilisateur</label>
+  <input id="id_username" name="username" type="text" placeholder="Entrez votre nom d’utilisateur"
+         required autocomplete="username"
+         style="padding:12px 14px;border:1px solid #e6e9ef;border-radius:10px;
+                font-size:14px;outline:none;transition:box-shadow .15s,border-color .15s;
+                width:100%;"
+         onfocus="this.style.boxShadow='0 4px 20px rgba(11,61,145,0.08)';this.style.borderColor='var(--esatic-blue)';"
+         onblur="this.style.boxShadow='none';this.style.borderColor='#e6e9ef';" />
+</div>
+
+
+          <div class="field">
+            <label for="id_password">Mot de passe</label>
+            <input id="id_password" name="password" type="password" placeholder="••••••••" required autocomplete="current-password" minlength="6" />
+          </div>
+
+          {% if form.errors %}
+            <div class="message error">
+              Identifiants incorrects. Veuillez réessayer.
+            </div>
+          {% endif %}
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+
+          <button class="btn btn-primary" type="submit">Connexion</button>
+
+          <div class="small">Vous n'avez pas de compte ? <a href="{% url 'login' %}">Créer un compte</a></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

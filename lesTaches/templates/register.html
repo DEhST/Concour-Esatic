@@ -1,0 +1,209 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Accueil — ESATIC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --esatic-blue: #0b3d91;
+      --esatic-gold: #ffb400;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif;}
+
+    body{
+      background:linear-gradient(180deg,var(--bg),#e9f0ff 60%);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header{
+      background:var(--esatic-blue);
+      color:white;
+      padding:16px 32px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+    }
+    .logo .mark{
+      width:40px;height:40px;
+      border-radius:8px;
+      background:linear-gradient(135deg,var(--esatic-gold),#ffd56b);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--esatic-blue);font-weight:800;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 16px;
+      border-radius:8px;
+      transition:background .2s;
+    }
+    nav a:hover{background:rgba(255,255,255,0.15);}
+
+    main{
+      display:grid;
+      grid-template-columns:300px 1fr;
+      flex:1;
+      padding:20px;
+      gap:20px;
+    }
+
+    /* --- Sidebar gauche --- */
+    .sidebar{
+      background:var(--esatic-blue);
+      color:white;
+      padding:32px 20px;
+      border-radius:16px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      gap:16px;
+    }
+    .sidebar h2{font-size:22px;margin-bottom:8px;}
+    .sidebar p{opacity:0.9;line-height:1.4;}
+
+    /* --- Contenu principal --- */
+    .content{
+      background:var(--card);
+      border-radius:16px;
+      padding:24px;
+      box-shadow:0 8px 20px rgba(11,61,145,0.08);
+    }
+
+    h3{margin-bottom:20px;font-size:20px;color:#111827;}
+
+    .doc-list{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .doc-item{
+      background:#f9fafb;
+      border:1px solid #e6e9ef;
+      border-radius:12px;
+      padding:16px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+      transition:box-shadow .2s;
+    }
+
+    .doc-item:hover{box-shadow:0 6px 20px rgba(11,61,145,0.1);}
+
+    .doc-item div strong{font-size:15px;}
+    .doc-item div span{color:var(--muted);font-size:13px;}
+
+    .btn{
+      background:var(--esatic-blue);
+      color:white;
+      border:none;
+      padding:10px 18px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+      transition:background .2s, transform .1s;
+      text-decoration: none;
+    }
+    .btn:hover{background:linear-gradient(135deg,var(--esatic-gold),#ffd56b);transform:scale(1.03);}
+
+    footer{
+      text-align:center;
+      font-size:13px;
+      color:var(--muted);
+      padding:16px 0;
+    }
+
+    /* --- Responsive --- */
+    @media(max-width:860px){
+      main{grid-template-columns:1fr;}
+      .sidebar{align-items:center;text-align:center;}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">E</div>
+      <div>ESATIC</div>
+    </div>
+    <nav>
+      <a href="{% url 'index' %}">Accueil</a>
+      <a href="{% url 'logout' %}">Se Déconnecter</a>
+    </nav>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <h2>Bienvenue, {{ user.first_name|default:user.username }} 👋</h2>
+      <p>Accédez à vos documents pédagogiques et téléchargez vos informations d’inscription en toute simplicité.</p>
+    </aside>
+
+    <section class="content">
+      <h3>Documents PDF</h3>
+
+      <div class="doc-list">
+        <div class="doc-item">
+          <div>
+            <strong>Cloud Computing — TS STIC 2</strong><br>
+            <span>Cours complet — 124 pages • PDF</span>
+          </div>
+          <a href="{% static 'pdf/Cloud Computing TS STIC 2.pdf' %}" class="btn" download>Télécharger</a>
+        </div>
+
+        <div class="doc-item">
+          <div>
+            <strong>Génie Logiciel — TWIN2</strong><br>
+            <span>Cours complet — 42 pages • PDF</span>
+          </div>
+          <a href="{% static 'pdf/Génie Logiciel TWIN2.pdf' %}" class="btn" download>Télécharger</a>
+        </div>
+
+        <div class="doc-item">
+          <div>
+            <strong>Mon dossier — PDF personnalisé</strong><br>
+            <span>Téléchargez des informations saisies</span>
+          </div>
+          <a href="{% url 'gett_pdf' %}" class="btn">Obtenir mon reçu PDF</a>
+        </div>
+                <div class="doc-item">
+          <div>
+            <strong>Mon dossier utilisateur — PDF</strong><br>
+            <span>Téléchargez vos informations utilisateurs</span>
+          </div>
+          <a href="{% url 'export_user_pdf' %}" class="btn">Obtenir mon PDF utilisateur</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 École Supérieure Africaine des TIC — Tous droits réservés.
+  </footer>
+</body>
+</html>

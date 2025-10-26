@@ -1,0 +1,305 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inscription</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #007bff, #6f42c1);
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 700px;
+      padding: 30px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .grid {
+      display: grid;
+      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #4facfe;
+      outline: none;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    .btn {
+      background: #4facfe;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #00aaff; }
+
+    .muted {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #777;
+      margin-top: 10px;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 15px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .toggle-pass {
+      font-size: 0.85rem;
+      color: #0077cc;
+      cursor: pointer;
+      margin-top: 6px;
+      display: inline-block;
+      user-select: none;
+    }
+
+    .pw-row { display: flex; flex-direction: column; gap: 6px; }
+
+    /* --- Photo de profil --- */
+    .profile-section {
+      text-align: center;
+      margin-bottom: 15px;
+      grid-column: 1 / -1;
+    }
+
+    .profile-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4facfe;
+      margin-bottom: 10px;
+    }
+
+    .photo-btn {
+      background-color: #4facfe;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .photo-btn:hover {
+      background-color: #00aaff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Bienvenue sur la page d'inscription</h1>
+    <h2>Créer un compte</h2>
+
+    <form id="signupForm" action="{% url 'register' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="grid">
+
+        <!-- Photo de profil -->
+        <div class="profile-section">
+          <img id="photoPreview" class="profile-preview" src="{% static 'images/default-avatar.png' %}" alt="Photo de profil">
+          <br>
+          <button type="button" class="photo-btn" onclick="document.getElementById('profilePhoto').click()">Choisir une photo</button>
+          <input id="profilePhoto" name="profile_photo" type="file" accept="image/*" style="display:none">
+        </div>
+
+        <div>
+          <label for="first_name">Prénom *</label>
+          <input id="first_name" name="first_name" type="text" required placeholder="Votre prénom" value="{{ form.first_name.value|default:'' }}">
+        </div>
+
+        <div>
+          <label for="last_name">Nom *</label>
+          <input id="last_name" name="last_name" type="text" required placeholder="Votre nom" value="{{ form.last_name.value|default:'' }}">
+        </div>
+
+        <div>
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required placeholder="exemple@domaine.com" value="{{ form.email.value|default:'' }}">
+        </div>
+
+        <div>
+          <label for="phone">Téléphone</label>
+          <input id="phone" name="phone" type="tel" placeholder="+225 07 01 02 03 04" value="{{ form.phone.value|default:'' }}">
+        </div>
+
+        <div>
+          <label for="birthdate">Date de naissance</label>
+          <input id="birthdate" name="birthdate" type="date" value="{{ form.birthdate.value|default:'' }}">
+        </div>
+
+        <div>
+          <label for="gender">Genre</label>
+          <select id="gender" name="gender">
+            <option value="">-- Choisir --</option>
+            <option {% if form.gender.value == 'Homme' %}selected{% endif %}>Homme</option>
+            <option {% if form.gender.value == 'Femme' %}selected{% endif %}>Femme</option>
+            <option {% if form.gender.value == 'Autre' %}selected{% endif %}>Autre</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label for="address">Adresse</label>
+          <textarea id="address" name="address" placeholder="Rue, quartier, etc.">{{ form.address.value|default:'' }}</textarea>
+        </div>
+
+        <div>
+          <label for="city">Ville</label>
+          <input id="city" name="city" type="text" value="{{ form.city.value|default:'' }}">
+        </div>
+
+        <div>
+          <label for="country">Pays</label>
+          <input id="country" name="country" type="text" value="{{ form.country.value|default:"Côte d'Ivoire" }}">
+        </div>
+
+        <div>
+          <label for="password">Mot de passe *</label>
+          <input id="password" name="password" type="password" minlength="8" required>
+        </div>
+
+        <div class="pw-row">
+          <div>
+            <label for="confirmPassword">Confirmer le mot de passe *</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" minlength="8" required>
+          </div>
+          <span id="togglePass" class="toggle-pass" role="button" tabindex="0">Afficher</span>
+        </div>
+
+        <div class="full">
+          <label>
+            <input type="checkbox" name="terms" required {% if form.terms.value %}checked{% endif %}> 
+            J'accepte les <a href="#">conditions</a>.
+          </label>
+        </div>
+      </div>
+
+      <button class="btn" type="submit" id="submitBtn">S'inscrire</button>
+      <p class="muted">* champs obligatoires</p>
+      <p class="note">Utilisez un mot de passe fort.</p>
+    </form>
+  </div>
+
+<script>
+  // Affichage / Masquage du mot de passe
+  (function () {
+    const toggle = document.getElementById('togglePass');
+    const confirmInput = document.getElementById('confirmPassword');
+    if (!toggle || !confirmInput) return;
+
+    function setState(show) {
+      confirmInput.type = show ? 'text' : 'password';
+      toggle.textContent = show ? 'Masquer' : 'Afficher';
+    }
+
+    setState(false);
+    toggle.addEventListener('click', e => {
+      e.preventDefault();
+      setState(confirmInput.type === 'password');
+    });
+  })();
+
+  // Prévisualisation photo de profil
+  const profileInput = document.getElementById('profilePhoto');
+  const photoPreview = document.getElementById('photoPreview');
+
+  profileInput.addEventListener('change', () => {
+    const file = profileInput.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => photoPreview.src = e.target.result;
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Gestion PDF + redirection (inchangé)
+  (function () {
+    const form = document.getElementById('signupForm');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const userWantsPdf = confirm("Souhaitez-vous imprimer votre reçu d'inscription ?");
+      const formData = new FormData(form);
+
+      if (userWantsPdf) {
+        try {
+          const response = await fetch("{% url 'get_pdf' %}", {
+            method: "POST",
+            body: formData
+          });
+
+          if (response.ok) {
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "recu_inscription.pdf";
+            a.click();
+            window.URL.revokeObjectURL(url);
+            form.submit();
+          } else {
+            alert("Erreur lors de la génération du reçu.");
+            form.submit();
+          }
+        } catch (err) {
+          alert("Une erreur est survenue.");
+          form.submit();
+        }
+      } else {
+        form.submit();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
